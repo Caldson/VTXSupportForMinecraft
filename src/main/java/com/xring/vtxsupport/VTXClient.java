@@ -42,8 +42,8 @@ public final class VTXClient {
         post("/me/trades", body, token);
     }
 
-    public static void credit(String login, String amount) throws Exception {
-        String token = login(login, "");
+    public static void credit(String login, String password, String amount) throws Exception {
+        String token = login(login, password);
         JsonObject body = new JsonObject();
         body.addProperty("type", "receipt");
         body.addProperty("amount", amount);

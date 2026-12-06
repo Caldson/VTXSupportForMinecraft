@@ -42,7 +42,12 @@ public final class BankCommands {
                     .then(Commands.argument("to_player", EntityArgument.player())
                         .then(Commands.argument("card_password", StringArgumentType.word())
                             .executes(c -> transform(c.getSource(), StringArgumentType.getString(c, "card_id"), EntityArgument.getPlayer(c, "to_player"), StringArgumentType.getString(c, "card_password")))))))
-            .then(Commands.literal("charge").executes(c -> fail(c.getSource(), "请使用 /bank charge <card_id> <vtx_account> <password> <amount>；完整参数版正在编译")))
+            .then(Commands.literal("charge")
+                .then(Commands.argument("card_id", StringArgumentType.word())
+                    .then(Commands.argument("vtx_account", StringArgumentType.word())
+                        .then(Commands.argument("password", StringArgumentType.word())
+                            .then(Commands.argument("amount", StringArgumentType.word())
+                                .executes(c -> charge(c.getSource(), StringArgumentType.getString(c, "card_id"), StringArgumentType.getString(c, "vtx_account"), StringArgumentType.getString(c, "password"), StringArgumentType.getString(c, "amount"))))))))
         );
     }
 
@@ -104,6 +109,31 @@ public final class BankCommands {
         }
         return fail(s, "找不到卡号/密码匹配的银行卡");
     }
+    private static int charge(CommandSourceStack s, String cardId, String account, String password, String amount) throws CommandSyntaxException {
+        ServerPlayer player = s.getPlayerOrException();
+        ItemStack card = null;
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            ItemStack stack = player.getInventory().getItem(i);
+            if (BankCardItem.isCard(stack) && BankCardItem.cardId(stack).equalsIgnoreCase(cardId)) { card = stack; break; }
+        }
+        if (card == null) return fail(s, "找不到银行卡 " + cardId);
+        try {
+            long cents = Math.round(Double.parseDouble(amount) * 100);
+            if (cents <= 0) return fail(s, "金额必须大于 0");
+            if (password.equals(BankCardItem.password(card))) {
+                if (BankCardItem.balanceCents(card) < cents) return fail(s, "卡余额不足");
+                VTXClient.credit(account, password, amount);
+                BankCardItem.addCents(card, -cents);
+                return ok(s, "已从卡提现 " + amount + " 元到 VTX 账户 " + account);
+            }
+            VTXClient.pay(account, password, amount, "Minecraft ATM 充值");
+            BankCardItem.addCents(card, cents);
+            return ok(s, "已从 VTX 账户充值 " + amount + " 元进卡");
+        } catch (Exception e) {
+            return fail(s, "VTX 请求失败：" + e.getMessage());
+        }
+    }
+
     private static ItemStack held(CommandSourceStack s) throws CommandSyntaxException { return s.getPlayerOrException().getMainHandItem(); }
     private static int ok(CommandSourceStack s, String text) { s.sendSuccess(() -> Component.literal(text), false); return 1; }
     private static int fail(CommandSourceStack s, String text) { s.sendFailure(Component.literal(text)); return 0; }
