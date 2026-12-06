@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "vtxsupport",
+  "version": "${version}",
+  "name": "VTX Support for Minecraft",
+  "description": "Bank cards, ATMs, cash registers, tickets and VTX account integration.",
+  "authors": ["XRing"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": { "main": ["com.xring.vtxsupport.VTXSupportMod"] },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
