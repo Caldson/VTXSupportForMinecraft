@@ -1,4 +1,4 @@
-﻿# VTX Support for Minecraft
+# VTX Support for Minecraft
 
 Fabric 26.3 / Loader 0.20.1 / Fabric API 0.169.0+26.3.
 
@@ -13,13 +13,16 @@ Fabric 26.3 / Loader 0.20.1 / Fabric API 0.169.0+26.3.
 - `VTXClient`：登录 VTX、付款充值
 - 中文/英文语言文件
 
+## 构建状态
+已成功构建：`build/libs/vtxsupport-0.1.0.jar`（Fabric 26.3 / Loader 0.20.1）。
+
 ## 当前未完成
 
 - ATM / 收款机 / 售票机的完整 GUI（目前右键只显示说明）
 - 小票机与收款机联动、商品清单、支付找零
 - 票安检门的实际验票与碰撞检测
 - `/bank charge` 提现分支的 VTX 入账后端接口
-- 自动构建：本机 Gradle 9.8.2 下载失败、Maven 超时，尚未产出 jar
+- 已构建 jar；GUI 与售票/收款机联动仍是占位
 
 ## 构建
 

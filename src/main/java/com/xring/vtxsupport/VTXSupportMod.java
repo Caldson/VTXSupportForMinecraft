@@ -2,7 +2,6 @@ package com.xring.vtxsupport;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -60,18 +59,6 @@ public class VTXSupportMod implements ModInitializer {
         TICKET_GATE_1 = block("ticket_gate_1", new TicketGateBlock(unbreakable, 1, 1));
         TICKET_GATE_2 = block("ticket_gate_2", new TicketGateBlock(unbreakable, 2, 1));
         TICKET_GATE_3 = block("ticket_gate_3", new TicketGateBlock(unbreakable, 2, 2));
-
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(entries -> {
-            entries.accept(BANK_CARD);
-            MONEY.values().forEach(entries::accept);
-            entries.accept(ATM);
-            entries.accept(CASH_REGISTER);
-            entries.accept(RECEIPT_PRINTER);
-            entries.accept(TICKET_MACHINE);
-            entries.accept(TICKET_GATE_1);
-            entries.accept(TICKET_GATE_2);
-            entries.accept(TICKET_GATE_3);
-        });
 
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> BankCommands.register(dispatcher));
         LOGGER.info("VTX Support for Minecraft loaded");
