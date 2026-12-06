@@ -19,6 +19,7 @@ public class VTXSupportMod implements ModInitializer {
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
     public static final Map<String, Item> MONEY = new LinkedHashMap<>();
     public static BankCardItem BANK_CARD;
+    public static TicketItem TICKET;
     public static Block ATM, CASH_REGISTER, RECEIPT_PRINTER, TICKET_MACHINE, TICKET_GATE_1, TICKET_GATE_2, TICKET_GATE_3;
 
     public static Identifier id(String path) {
@@ -38,6 +39,7 @@ public class VTXSupportMod implements ModInitializer {
     @Override
     public void onInitialize() {
         BANK_CARD = (BankCardItem) register("bank_card", new BankCardItem(new Item.Properties().stacksTo(1)));
+        TICKET = (TicketItem) register("ticket", new TicketItem(new Item.Properties().stacksTo(1)));
 
         String[][] money = {
             {"coin_001", "0.01 元硬币"}, {"coin_002", "0.02 元银币"}, {"coin_005", "0.05 元硬币"},

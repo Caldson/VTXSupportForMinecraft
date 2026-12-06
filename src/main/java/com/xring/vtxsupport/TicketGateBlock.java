@@ -14,7 +14,15 @@ public class TicketGateBlock extends Block {
     public TicketGateBlock(Properties properties, int width, int depth) { super(properties); this.width = width; this.depth = depth; }
     @Override
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!level.isClientSide()) player.sendSystemMessage(Component.literal("票安检门 " + width + "x" + depth + "：手持有效票右键可通过。"));
+        if (!level.isClientSide()) {
+            var stack = player.getMainHandItem();
+            if (stack.getItem() instanceof TicketItem && !TicketItem.ticketId(stack).isEmpty()) {
+                stack.shrink(1);
+                player.sendSystemMessage(Component.literal("票有效，安检门已打开。"));
+            } else {
+                player.sendSystemMessage(Component.literal("手中没有有效车票，安检门不打开。"));
+            }
+        }
         return InteractionResult.SUCCESS;
     }
     public int width() { return width; }
